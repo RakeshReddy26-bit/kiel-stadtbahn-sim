@@ -1,0 +1,7 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "id": "A", "name": "Station A" }, "geometry": { "type": "Point", "coordinates": [10.1205, 54.3216] } },
+    { "type": "Feature", "properties": { "id": "B", "name": "Station B" }, "geometry": { "type": "Point", "coordinates": [10.1300, 54.3280] } }
+  ]
+}

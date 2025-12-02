@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kiel Stadtbahn Simulator</title>
+  <meta name="description" content="Kiel Stadtbahn simulator — planned lines, route animation and transfer routing.">
+
+  <!-- Preconnect to tile provider -->
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+
+  <!-- Preload & Leaflet CSS -->
+  <link rel="preload" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" as="style">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Inline critical CSS -->
+  <style>
+    html,body { height:100%; margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    #map { position: absolute; top:0; bottom:0; left:0; right:0; }
+    .controls { position: absolute; right: 12px; top: 12px; z-index: 1000; background: rgba(255,255,255,0.95); padding:8px; border-radius:6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    button:focus, a:focus { outline: 3px solid #1976d2; outline-offset: 2px; }
+    /* small loader visible while data loads */
+    #loader { position:absolute; left:12px; top:12px; z-index:1200; background:rgba(255,255,255,0.95); padding:6px 10px; border-radius:6px; display:none; }
+  </style>
+
+  <!-- Inline favicon as data-URL (avoids 404) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231976d2'/%3E%3Ctext x='16' y='21' font-size='16' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+
+</head>
+<body>
+  <div id="map" role="region" aria-label="Kiel Stadtbahn map"></div>
+  <div id="loader">Loading data…</div>
+  <div class="controls" role="region" aria-label="Map controls">
+    <button id="clearBtn" aria-label="Clear selections">Clear</button>
+    <button id="swapBtn" aria-label="Swap start and end">Swap</button>
+    <label style="display:inline-block;margin-left:8px;">
+      Speed
+      <select id="speedSelect" aria-label="Animation speed">
+        <option value="5">x0.5</option>
+        <option value="10" selected>x1</option>
+        <option value="20">x2</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Leaflet JS (deferred) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+  <!-- Main app script (defer) -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
