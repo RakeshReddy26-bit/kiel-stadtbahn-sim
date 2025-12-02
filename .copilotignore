@@ -1,0 +1,24 @@
+# Ignore large data files
+data/**/*.geojson
+data/backup-*.geojson
+
+# Ignore build/report artifacts
+*.report.html
+chromewebdata*.html
+
+# Ignore OS files
+.DS_Store
+*.DS_Store
+
+# Ignore backup/temp JS files
+js/*.bak.js
+js/*.backup*.js
+js/main.before-*.js
+js/setupWorkerAndLoadData*.js
+js/function*.js
+
+# Ignore unused TypeScript
+*.ts
+
+# Ignore node_modules if present
+node_modules/

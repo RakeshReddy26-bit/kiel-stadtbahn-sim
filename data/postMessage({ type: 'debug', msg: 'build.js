@@ -1,1 +1,0 @@
-postMessage({ type: 'debug', msg: 'buildGraph: stations added=' + nodes.length });

@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+*.DS_Store
+
+# Backup/temp files
+*.bak.js
+*.backup.js
+*.before-*.js
+js/setupWorkerAndLoadData*.js
+js/function*.js
+
+# Reports
+*.report.html
+chromewebdata*.html
+
+# OS
+Thumbs.db
+
+# Optional: node_modules (if you use npm)
+node_modules/
+
+# Optional: IDE settings
+.vscode/settings.json
