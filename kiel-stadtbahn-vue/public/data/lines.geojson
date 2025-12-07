@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "L1", "name": "Test Line 1" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [10.1195, 54.3205],
+          [10.1335, 54.3260],
+          [10.1450, 54.3302]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "L2", "name": "Test Line 2" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [10.1050, 54.3180],
+          [10.1200, 54.3230],
+          [10.1350, 54.3290]
+        ]
+      }
+    }
+  ]
+}
