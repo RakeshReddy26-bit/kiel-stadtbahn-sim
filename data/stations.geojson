@@ -1,1 +1,25 @@
-{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": "A", "name": "Station A"}, "geometry": {"type": "Point", "coordinates": [10.1205, 54.3216]}}, {"type": "Feature", "properties": {"id": "B", "name": "Station B"}, "geometry": {"type": "Point", "coordinates": [10.13, 54.328]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "S1", "name": "Station A (Line 1)" },
+      "geometry": { "type": "Point", "coordinates": [10.1065, 54.3230] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "S2", "name": "Station B (Line 1)" },
+      "geometry": { "type": "Point", "coordinates": [10.1365, 54.3245] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "S3", "name": "Station C (Line 2)" },
+      "geometry": { "type": "Point", "coordinates": [10.1265, 54.3180] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "S4", "name": "Station D (Line 2)" },
+      "geometry": { "type": "Point", "coordinates": [10.1265, 54.3330] }
+    }
+  ]
+}

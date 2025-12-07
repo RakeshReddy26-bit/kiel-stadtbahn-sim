@@ -3,13 +3,27 @@
   "features": [
     {
       "type": "Feature",
-      "properties": { "id": "L1", "name": "Test Line 1" },
+      "properties": { "id": "L1", "name": "Line 1" },
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [10.1205, 54.3216],
-          [10.1250, 54.3248],
-          [10.1300, 54.3280]
+          [10.1065, 54.3230],
+          [10.1165, 54.3235],
+          [10.1265, 54.3240],
+          [10.1365, 54.3245]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "L2", "name": "Line 2" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [10.1265, 54.3180],
+          [10.1265, 54.3230],
+          [10.1265, 54.3280],
+          [10.1265, 54.3330]
         ]
       }
     }

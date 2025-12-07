@@ -42,6 +42,11 @@ function buildGraph(payload) {
     const coord = f.geometry.coordinates;
     addNode(id, coord, f.properties || {});
   });
+
+  // Build nodesById map immediately so edge construction can reference nodesById
+  nodesById = {};
+  nodes.forEach(n => nodesById[n.id] = n);
+
   // Add simple line-based edges: snap by closest station endpoints if lines provided
   const lines = payload.lines && payload.lines.features ? payload.lines.features : [];
   if (lines.length > 0 && nodes.length > 0) {
@@ -80,9 +85,6 @@ function buildGraph(payload) {
   } else {
     // If no lines or no stations, do nothing more.
   }
-  // Build nodesById map
-  nodesById = {};
-  nodes.forEach(n => nodesById[n.id] = n);
   postMessage({ type: 'built', nodesCount: nodes.length });
 }
 
