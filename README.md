@@ -1,67 +1,42 @@
-cat > /Users/rakeshreddy/Documents/kiel-stadtbahn-sim/README.md <<'EOF'
 # Kiel Stadtbahn Simulator
 
-A Vue.js web application that visualizes the Kiel light rail network and animates a train moving between selected stations.
+An interactive map of Kiel's planned light-rail network. Pick two stations, watch
+a train animate along the route between them.
 
-## What It Does
+`Vue 3` · `OpenLayers` · `Vite` · `GeoJSON`
 
-- View Stadtbahn lines and stations on an interactive map
-- Click two stations to see the route between them
-- Watch a train marker animate along the route
-- Fully accessible with keyboard navigation and screen reader support
+## What it does
 
-## Tech Stack
+- Renders Stadtbahn lines and stations on an interactive OpenLayers map
+- Click any two stations to compute and draw the route between them
+- Animates a train marker along that route in real time
+- **Fully keyboard-navigable and screen-reader accessible** — station selection,
+  route display and animation state are all announced, so the simulation is not
+  mouse-only
 
-- **Vue.js 3** - Frontend framework
-- **OpenLayers** - Interactive mapping
-- **Vite** - Build tool
-- **GeoJSON** - Geographic data format
+## Run it
 
----
-
-## HOW TO OPEN AND RUN
-
-### Prerequisites (Install First)
-
-1. **Install Node.js** - Download from [nodejs.org](https://nodejs.org/)
-   - Click "LTS" version
-   - Run the installer and follow the steps
-   - Verify installation: Open terminal and type `node --version`
-
-2. **Install Git** - Download from [git-scm.com](https://git-scm.com/)
-   - Run the installer and follow the steps
-   - Verify installation: Open terminal and type `git --version`
-
-### Step 1: Get the Code
-
-Open **Terminal** (Mac/Linux) or **PowerShell** (Windows) and run:
+Requires Node.js 18+.
 
 ```bash
 git clone https://github.com/RakeshReddy26-bit/kiel-stadtbahn-sim.git
 cd kiel-stadtbahn-sim/kiel-stadtbahn-vue
-
-##Step 2: Install Dependencies
 npm install
-
-
-##Step 3: Copy Data Files
-mkdir -p public/data
-cp ../data/lines.geojson public/data/
-cp ../data/stations.geojson public/data/
-
-##Step 4: Start the Application
+mkdir -p public/data && cp ../data/*.geojson public/data/
 npm run dev
+```
 
-##How to Use the Application
-# 1 Map loads with colored lines (Stadtbahn routes) and white circles (stations)
-# 2 Click a station - it turns green (start point)
-# 3 Click another station - it turns red (end point)
-# 4 Gold dashed line shows the route between them
-# 5 Click "▶ START SIMULATION" - train animates along the route
-# 6 Click "⏹ STOP SIMULATION" - stops the animation
+Then open the URL Vite prints (usually http://localhost:5173).
 
+## Build
 
-##Keyboard Navigation
-# Tab - Move between buttons and selects
-# Enter/Space - Click buttons
-# Arrow Keys - Change dropdown selection
+```bash
+npm run build      # output in dist/
+npm run preview    # serve the production build locally
+```
+
+## Data
+
+Network geometry is stored as GeoJSON in `data/` — lines and stations as
+separate feature collections, loaded at runtime rather than compiled into the
+bundle, so the network can be edited without rebuilding.
